@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>RA 9165: Comprehensive Dangerous Drugs Act | CHN White Book | Drug Abuse Prevention</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        .transition-all { transition: all 0.3s ease; }
+        .recall-mode .reveal-text {
+            background-color: #cbd5e1;
+            color: transparent;
+            border-radius: 0.375rem;
+            padding: 0 0.25rem;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+            box-shadow: inset 0 0 0 1px #94a3b8;
+        }
+        .recall-mode .reveal-text:hover,
+        .recall-mode .reveal-text.revealed {
+            background-color: #fde047;
+            color: #1e293b;
+            box-shadow: none;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #7c2d12; border-radius: 8px; }
+        .content-section { animation: fade 0.3s ease; }
+        @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .locked-section { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+        .quiz-feedback-correct { background-color: #dcfce7; border-left: 4px solid #22c55e; }
+        .quiz-feedback-wrong { background-color: #fee2e2; border-left: 4px solid #ef4444; }
+        .nav-btn i.fa-lock, .nav-btn i.fa-unlock-alt { width: 1.5rem; display: inline-block; }
+    </style>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { drug: { light: '#fed7aa', DEFAULT: '#b45309', dark: '#7c2d12' } } } } }
+    </script>
+</head>
+<body class="bg-slate-50 h-screen flex flex-col md:flex-row font-sans text-slate-800 overflow-hidden">
+
+    <!-- Mobile header -->
+    <div class="md:hidden bg-drug-dark text-white p-4 flex justify-between items-center shadow-md z-30 shrink-0">
+        <button onclick="toggleMobileMenu()" class="text-white focus:outline-none z-40"><i class="fa-solid fa-bars text-2xl"></i></button>
+        <h1 class="font-bold text-lg absolute left-1/2 transform -translate-x-1/2 pointer-events-none"><i class="fa-solid fa-tablets mr-2 text-drug-light"></i>RA 9165</h1>
+        <div class="w-8"></div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <nav id="sidebar" class="hidden md:flex flex-col w-full md:w-80 bg-white shadow-2xl h-full absolute md:relative z-30 transition-transform duration-300 shrink-0 border-r border-slate-200">
+        <div class="p-6 bg-gradient-to-br from-drug-dark to-drug text-white hidden md:block shrink-0">
+            <h1 class="font-black text-2xl tracking-wide"><i class="fa-solid fa-gavel mr-2 text-drug-light"></i> RA 9165: Comprehensive Dangerous Drugs Act</h1>
+            <p class="text-sm text-slate-300 mt-1 font-medium">DDB · PDEA · Treatment & Rehabilitation · PHN Role</p>
+        </div>
+        <div class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1 text-sm font-medium">
+                <li><button onclick="showSection('home')" id="btn-home" class="nav-btn w-full text-left px-6 py-3 bg-drug-light text-drug-dark border-r-4 border-drug-dark transition-colors"><i class="fa-solid fa-house w-6 nav-icon"></i><i class="fa-solid fa-lock w-6 hidden"></i> Start / Overview</button></li>
+                <li><button onclick="showSection('overview')" id="btn-overview" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-scroll w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> RA 9165 Overview & Key Agencies</button></li>
+                <li><button onclick="showSection('prohibited')" id="btn-prohibited" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-ban w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Prohibited Acts & Penalties</button></li>
+                <li><button onclick="showSection('treatment')" id="btn-treatment" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-hospital-user w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Treatment & Rehabilitation</button></li>
+                <li><button onclick="showSection('prevention')" id="btn-prevention" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-shield-heart w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Drug Prevention & Education</button></li>
+                <li><button onclick="showSection('phn_role')" id="btn-phn_role" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-user-nurse w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> PHN Role in Drug Abuse Prevention</button></li>
+                <li><button onclick="showSection('mnemonics')" id="btn-mnemonics" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 border-t border-slate-200 mt-2 locked-section"><i class="fa-solid fa-brain w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Mnemonics & Recap</button></li>
+                <li><button onclick="showSection('final_quiz_sec')" id="btn-final_quiz_sec" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 locked-section"><i class="fa-solid fa-graduation-cap w-6 text-amber-500 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Final 50‑Item Exam</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 h-full overflow-y-auto bg-slate-100 relative w-full">
+        <div class="fixed top-16 md:top-4 right-4 md:right-8 z-40 flex items-center bg-white/90 backdrop-blur px-4 py-3 rounded-full shadow-lg border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors" onclick="toggleRecallMode()">
+            <span class="mr-3 text-sm font-bold text-slate-700 hidden md:inline"><i class="fa-solid fa-brain text-drug mr-1"></i> Active Recall</span>
+            <span class="mr-3 text-sm font-bold text-slate-700 md:hidden"><i class="fa-solid fa-brain text-drug"></i></span>
+            <button id="recall-toggle" class="w-12 h-6 bg-slate-300 rounded-full relative transition-colors duration-300 focus:outline-none shadow-inner pointer-events-none">
+                <div id="recall-knob" class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform duration-300 shadow"></div>
+            </button>
+        </div>
+
+        <div class="p-4 md:p-8 max-w-6xl mx-auto pb-32">
+            <!-- HOME SECTION -->
+            <section id="home" class="content-section flex flex-col items-center justify-center min-h-[80vh] text-center block">
+                <div class="bg-gradient-to-br from-slate-800 to-drug-dark text-white rounded-3xl shadow-2xl p-10 md:p-16 w-full relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-10 -mr-10 text-white opacity-5 pointer-events-none"><i class="fa-solid fa-capsules text-[20rem]"></i></div>
+                    <div class="relative z-10">
+                        <div class="bg-white/10 backdrop-blur-sm inline-block p-4 rounded-full text-drug-light mb-6 shadow-sm"><i class="fa-solid fa-handcuffs text-5xl"></i></div>
+                        <h3 class="text-xl font-bold text-slate-300 mb-2 uppercase tracking-widest">Republic Act No. 9165</h3>
+                        <h1 class="text-4xl md:text-6xl font-black text-white mb-6 leading-tight drop-shadow-md">Comprehensive Dangerous Drugs Act<br>of 2002</h1>
+                        <div class="bg-white/10 backdrop-blur inline-block px-6 py-3 rounded-full mb-10"><p class="text-lg text-white font-medium">“Policy of the State to safeguard the health of the people and protect them from the harmful effects of dangerous drugs”</p></div>
+                        <button onclick="unlockFirstSection()" class="bg-slate-600 hover:bg-slate-500 text-white font-black py-4 px-10 rounded-full shadow-xl transition-transform hover:scale-105 text-lg flex items-center mx-auto">Begin Lecture <i class="fa-solid fa-arrow-right ml-3"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 1: RA 9165 Overview & Key Agencies -->
+            <section id="overview" class="content-section hidden"><div class="bg-white rounded-2xl shadow-lg p-6 md:p-8"><h2 class="text-3xl font-black mb-6 border-b-2 border-drug pb-3"><i class="fa-solid fa-scroll text-drug mr-4"></i> RA 9165 Overview & Key Agencies</h2><div class="grid md:grid-cols-2 gap-6"><div><ul class="list-disc pl-5 space-y-2"><li><span class="reveal-text">Approved:</span> June 7, 2002 (repealed RA 6425).</li><li><span class="reveal-text">Declaration of policy:</span> protection of public health, prevention of drug abuse, treatment and rehabilitation of drug dependents, and punishment of drug‑related crimes.</li><li><span class="reveal-text">Dangerous Drugs Board (DDB)</span> – policy‑making and strategy‑formulating body.</li><li><span class="reveal-text">Philippine Drug Enforcement Agency (PDEA)</span> – lead implementing arm, law enforcement.</li><li><span class="reveal-text">DOH role:</span> provides technical assistance on treatment, rehabilitation, and prevention programs.</li></ul></div><div><div class="bg-drug-light p-4 rounded-xl"><p class="font-bold">Classification of drugs (Section 3):</p><ul class="list-disc pl-5"><li><span class="reveal-text">Dangerous drugs</span> – include shabu, marijuana, ecstasy, cocaine, heroin, morphine, opium, etc.</li><li><span class="reveal-text">Controlled precursors and essential chemicals</span> – used in manufacture of dangerous drugs.</li></ul></div><div class="bg-amber-50 p-4 rounded-xl mt-3"><p><i class="fa-regular fa-building"></i> <strong>Other agencies:</strong> DOJ, DILG, DSWD, CHED, DepEd, PDEA, PNP, NBI all have responsibilities under RA 9165.</p></div></div></div><button onclick="openQuiz('overview')" class="mt-8 w-full bg-drug text-white font-black py-4 rounded-xl">📜 Take Quiz to Unlock Next Section</button></div></section>
+
+            <!-- SECTION 2: Prohibited Acts & Penalties -->
+            <section id="prohibited" class="content-section hidden"><div class="bg-white rounded-2xl shadow-lg p-6 md:p-8"><h2 class="text-3xl font-black mb-6 border-b-2 border-drug pb-3"><i class="fa-solid fa-ban text-drug mr-4"></i> Prohibited Acts & Penalties</h2><div class="overflow-x-auto"><table class="w-full border-collapse border border-slate-200"><thead class="bg-drug-dark text-white"><tr><th class="p-2">Prohibited Act</th><th class="p-2">Section</th><th class="p-2">Penalty (summary)</th></tr></thead><tbody><tr class="border-b"><td class="p-2">Importation of dangerous drugs</td><td class="p-2">Sec. 4</td><td class="p-2 reveal-text">Life imprisonment to death (repealed death penalty but remains life imprisonment) + fine</td></tr>
+<tr class="bg-slate-50 border-b"><td class="p-2">Sale, trading, administration, dispensation, delivery, distribution</td><td class="p-2">Sec. 5</td><td class="p-2 reveal-text">Life imprisonment to death + fine (PhP 500k-10M)</td></tr>
+<tr class="border-b"><td class="p-2">Maintenance of a drug den or dive</td><td class="p-2">Sec. 6</td><td class="p-2 reveal-text">Life imprisonment + fine (PhP 500k-10M)</td></tr>
+<tr class="bg-slate-50 border-b"><td class="p-2">Manufacture of dangerous drugs</td><td class="p-2">Sec. 8</td><td class="p-2 reveal-text">Life imprisonment + fine</td></tr>
+<tr class="border-b"><td class="p-2">Possession of dangerous drugs (quantities vary)</td><td class="p-2">Sec. 11</td><td class="p-2 reveal-text">Imprisonment 12-20 years (small amounts) to life imprisonment (large amounts) + fine</td></tr>
+<tr class="bg-slate-50 border-b"><td class="p-2">Possession of equipment, paraphernalia</td><td class="p-2">Sec. 12</td><td class="p-2 reveal-text">Imprisonment 6 months to 4 years + fine</td></tr>
+<tr class="border-b"><td class="p-2">Use of dangerous drugs</td><td class="p-2">Sec. 15</td><td class="p-2 reveal-text">Rehab for first-time minor/voluntary; imprisonment for others</td></tr>
+</tbody></table><div class="bg-red-50 p-3 mt-4 rounded-lg"><p><i class="fa-regular fa-gavel"></i> <strong>Note:</strong> The death penalty under RA 9165 has been repealed by subsequent laws (RA 10906, RA 7659 amendments), but life imprisonment remains a severe penalty.</p></div><button onclick="openQuiz('prohibited')" class="mt-8 w-full bg-drug text-white font-black py-4 rounded-xl">⚖️ Take Quiz to Unlock Next Section</button></div></div></section>
+
+            <!-- SECTION 3: Treatment & Rehabilitation -->
+            <section id="treatment" class="content-section hidden"><div class="bg-white rounded-2xl shadow-lg p-6 md:p-8"><h2 class="text-3xl font-black mb-6 border-b-2 border-drug pb-3"><i class="fa-solid fa-hospital-user text-drug mr-4"></i> Treatment & Rehabilitation of Drug Dependents</h2><div class="grid md:grid-cols-2 gap-6"><div><ul class="list-disc pl-5 space-y-2"><li><span class="reveal-text">Voluntary submission to treatment</span> – first‑time minor drug users may be placed under community‑based or residential rehabilitation.</li><li><span class="reveal-text">DOH accredited treatment centers</span> – both government and private.</li><li><span class="reveal-text">Community‑based rehabilitation</span> – preferred for mild cases; involves family and barangay support.</li><li><span class="reveal-text">Aftercare and follow‑up</span> – supervised by local government and DOH accredited aftercare providers.</li><li><span class="reveal-text">Drug dependents who are not criminally prosecuted</span> – if they voluntarily submit to rehabilitation before charged.</li></ul></div><div><div class="bg-green-50 p-4 rounded-xl"><p class="font-bold">Key provisions:</p><ul><li>Sec. 54: Drug Dependent charged with an offense may be placed in rehabilitation instead of imprisonment if qualified.</li><li>Sec. 56: Certification by DOH accredited physician that the person is drug dependent.</li><li>DOH is mandated to: accredit physicians and centers, develop rehabilitation protocols, and integrate drug abuse prevention into public health programs.</li></ul></div><div class="bg-amber-50 p-4 rounded-xl mt-3"><p><i class="fa-regular fa-hospital"></i> <strong>Mandatory drug testing:</strong> applicants for driver's license, firearm license, certain government positions, students (reasonable suspicion), etc.</p></div></div></div><button onclick="openQuiz('treatment')" class="mt-8 w-full bg-drug text-white font-black py-4 rounded-xl">🏥 Take Quiz to Unlock Next Section</button></div></section>
+
+            <!-- SECTION 4: Drug Prevention & Education -->
+            <section id="prevention" class="content-section hidden"><div class="bg-white rounded-2xl shadow-lg p-6 md:p-8"><h2 class="text-3xl font-black mb-6 border-b-2 border-drug pb-3"><i class="fa-solid fa-shield-heart text-drug mr-4"></i> Drug Prevention & Education Programs</h2><div><ul class="list-disc pl-5 space-y-2"><li><span class="reveal-text">DDB and PDEA mandated to conduct information campaigns.</span></li><li><span class="reveal-text">DepEd, CHED, TESDA</span> – integration of drug abuse prevention in curricula at all levels.</li><li><span class="reveal-text">Barangay Anti‑Drug Abuse Councils (BADACs)</span> – organized under DILG; responsible for community‑based prevention.</li><li><span class="reveal-text">School‑based drug prevention</span> – random drug testing (subject to guidelines), counseling, peer education.</li><li><span class="reveal-text">Workplace drug prevention</span> – employers required to adopt drug‑free workplace policies.</li><li><span class="reveal-text">Community‑based prevention</span> – lectures, family support, livelihood training.</li></ul><div class="bg-slate-100 p-3 mt-4 rounded-lg"><p><strong>Philippine Anti‑Illegal Drugs Strategy (PADS):</strong> Balanced approach – supply reduction (law enforcement) and demand reduction (prevention, treatment, rehabilitation).</p></div></div><button onclick="openQuiz('prevention')" class="mt-8 w-full bg-drug text-white font-black py-4 rounded-xl">📘 Take Quiz to Unlock Next Section</button></div></section>
+
+            <!-- SECTION 5: PHN Role in Drug Abuse Prevention -->
+            <section id="phn_role" class="content-section hidden"><div class="bg-white rounded-2xl shadow-lg p-6 md:p-8"><h2 class="text-3xl font-black mb-6 border-b-2 border-drug pb-3"><i class="fa-solid fa-user-nurse text-drug mr-4"></i> Public Health Nurse Role in RA 9165 Implementation</h2><ul class="list-disc pl-5 space-y-3"><li><strong>Health education:</strong> Conduct drug abuse prevention lectures in schools, barangays, workplaces; emphasize physical, mental, and social consequences.</li><li><strong>Identification and referral:</strong> Recognize signs of drug use (behavioral changes, health deterioration), refer suspected drug dependents to DOH‑accredited centers for assessment.</li><li><strong>Support community‑based rehabilitation:</strong> Monitor discharged patients, coordinate with BADAC, social workers, and families.</li><li><strong>Advocacy for healthy lifestyles:</strong> Integrate drug abuse prevention into adolescent health programs, life skills training, and youth development.</li><li><strong>Coordination:</strong> Work with PDEA, PNP, DSWD, and local government in community anti‑drug campaigns.</li><li><strong>Documentation:</strong> Report drug‑related health data (number of referrals, rehabilitation outcomes) to DOH and DDB through FHSIS or special reports.</li><li><strong>Ethical and legal responsibilities:</strong> Maintain confidentiality but report cases as required by law (when there is threat to self/others or mandated reporting).</li></ul><div class="bg-drug-light p-3 mt-4 rounded-lg"><p><i class="fa-regular fa-handshake"></i> <strong>PHN as a role model:</strong> Nurses must be drug‑free themselves and advocate for a healthy, productive community free from dangerous drugs.</p></div><button onclick="openQuiz('phn_role')" class="mt-8 w-full bg-drug text-white font-black py-4 rounded-xl">🩺 Take Quiz to Unlock Mnemonics & Final Exam</button></div></section>
+
+            <!-- MNEMONICS SECTION -->
+            <section id="mnemonics" class="content-section hidden"><div class="bg-white rounded-2xl shadow-lg p-6 md:p-8"><h2 class="text-3xl font-black mb-6 border-b-2 border-drug pb-3"><i class="fa-solid fa-brain text-drug mr-4"></i> Mnemonics – RA 9165 Essentials</h2><div class="overflow-x-auto"><table class="w-full border-collapse border border-slate-200"><thead class="bg-drug-dark text-white"><tr><th class="p-3">Topic</th><th class="p-3">Mnemonic / Key</th><th class="p-3">Meaning</th></tr></thead><tbody><tr class="border-b"><td class="p-2 font-semibold">Policy-making body</td><td class="text-drug font-black">DDB</td><td class="reveal-text">Dangerous Drugs Board (sets policies, strategies)</td></tr>
+<tr class="bg-slate-50 border-b"><td class="p-2 font-semibold">Enforcement agency</td><td class="text-drug font-black">PDEA</td><td class="reveal-text">Philippine Drug Enforcement Agency (lead law enforcement)</td></tr>
+<tr class="border-b"><td class="p-2 font-semibold">Community anti-drug body</td><td class="text-drug font-black">BADAC</td><td class="reveal-text">Barangay Anti-Drug Abuse Council (prevention & community watch)</td></tr>
+<tr class="bg-slate-50 border-b"><td class="p-2 font-semibold">Most common dangerous drug in PH</td><td class="text-drug font-black">Shabu (methamphetamine)</td><td class="reveal-text">Most widely abused; highly addictive</td></tr>
+<tr class="border-b"><td class="p-2 font-semibold">Voluntary rehab for first-time users</td><td class="text-drug font-black">Sec. 54 & 56</td><td class="reveal-text">May be placed under rehabilitation instead of criminal prosecution</td></tr>
+<tr class="bg-slate-50"><td class="p-2 font-semibold">Demand reduction strategies</td><td class="text-drug font-black">Prevention, Treatment, Rehab, Aftercare</td><td class="reveal-text">Health‑focused approach vs. punishment only</td></tr>
+</tbody></table></div><button onclick="openQuiz('final_quiz')" class="mt-8 w-full bg-amber-500 text-slate-900 font-black py-4 rounded-xl text-lg shadow-md hover:bg-amber-400">🎓 Take Final 50-Item Exam</button></div></section>
+
+            <!-- FINAL QUIZ SECTION -->
+            <section id="final_quiz_sec" class="content-section hidden"><div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 text-center min-h-[60vh] flex flex-col justify-center items-center"><i class="fa-solid fa-graduation-cap text-8xl text-amber-400 mb-6"></i><h2 class="text-4xl font-black text-slate-800 mb-4">RA 9165 Comprehensive Exam</h2><p class="text-lg text-slate-600 mb-8">50 items covering provisions, penalties, treatment, prevention, and PHN role under the Dangerous Drugs Act.</p><button onclick="openQuiz('final_quiz')" class="w-full max-w-md bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 text-xl">Start Final Exam</button></div></section>
+        </div>
+    </main>
+
+    <!-- QUIZ MODAL -->
+    <div id="quiz-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4"><div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl p-6 md:p-8 relative max-h-[90vh] overflow-y-auto"><button onclick="closeQuiz()" class="absolute top-4 right-4 text-slate-400 hover:text-red-500"><i class="fa-solid fa-xmark text-2xl"></i></button><h2 id="quiz-title" class="text-3xl font-black text-slate-800 mb-2"></h2><p class="text-slate-600 mb-6 font-medium border-b pb-4">Score ≥75% to unlock next section.</p><div id="quiz-questions-container" class="space-y-4"></div><button id="quiz-submit-btn" onclick="submitQuiz()" class="mt-8 w-full bg-drug text-white font-bold py-4 rounded-xl shadow-lg">Submit Answers</button><div id="quiz-result-container" class="hidden mt-6 p-4 rounded-xl bg-slate-100 border"></div></div></div>
+
+    <script>
+        let unlockedSections = ['home'];
+        // QUIZ BANK (10 questions each)
+        const quizzes = {
+            overview: { title: "RA 9165 Overview & Agencies", next: "prohibited", questions: [
+                { q: "What is the full title of RA 9165?", options: ["Comprehensive Dangerous Drugs Act of 2002", "Dangerous Drugs Act of 1972", "Anti-Drug Abuse Act of 1989", "Drug Prevention and Control Act"], ans: 0 },
+                { q: "Which agency is the policy-making body for dangerous drugs?", options: ["Dangerous Drugs Board (DDB)", "Philippine Drug Enforcement Agency (PDEA)", "Department of Health", "Philippine National Police"], ans: 0 },
+                { q: "Which agency is the lead law enforcement arm against illegal drugs?", options: ["PDEA", "DDB", "NBI", "PNP"], ans: 0 },
+                { q: "RA 9165 repealed which previous law?", options: ["RA 6425 (Dangerous Drugs Act of 1972)", "RA 7659", "RA 9160", "RA 8750"], ans: 0 },
+                { q: "Under RA 9165, 'dangerous drugs' include all EXCEPT:", options: ["Paracetamol", "Shabu", "Marijuana", "Ecstasy"], ans: 0 },
+                { q: "What is the primary policy of the State regarding dangerous drugs?", options: ["Safeguard health and protect from harmful effects", "Legalize all drugs", "Focus only on enforcement", "Ignore treatment"], ans: 0 },
+                { q: "The Chairperson of the DDB is the:", options: ["Secretary of Health", "Secretary of Justice", "President of the Philippines", "Director General of PDEA"], ans: 0 },
+                { q: "PDEA was created under which law?", options: ["RA 9165", "RA 6425", "RA 10883", "RA 7875"], ans: 0 },
+                { q: "Barangay Anti-Drug Abuse Council (BADAC) is organized under the supervision of:", options: ["DILG", "DOH", "DDB", "PDEA"], ans: 0 },
+                { q: "The DOH is responsible for:", options: ["Accreditation of treatment & rehabilitation centers, prevention programs", "Drug law enforcement only", "Importation of drugs", "Manufacture of shabu"], ans: 0 }
+            ]},
+            prohibited: { title: "Prohibited Acts & Penalties", next: "treatment", questions: [
+                { q: "What is the penalty for selling or trading dangerous drugs under Sec. 5?", options: ["Life imprisonment to death (repealed death) + fine", "1-2 years imprisonment", "Fine only", "Community service"], ans: 0 },
+                { q: "Which section punishes maintenance of a drug den?", options: ["Sec. 6", "Sec. 4", "Sec. 11", "Sec. 15"], ans: 0 },
+                { q: "Possession of 10 grams or more of shabu carries what penalty?", options: ["Life imprisonment + fine", "1 year imprisonment", "Fine only", "Rehabilitation only"], ans: 0 },
+                { q: "Under Sec. 12, possession of drug paraphernalia is penalized with:", options: ["Imprisonment 6 months to 4 years + fine", "Death penalty", "Life imprisonment", "No penalty"], ans: 0 },
+                { q: "First-time minor drug user may be subjected to:", options: ["Rehabilitation instead of criminal prosecution", "Mandatory death penalty", "Public shaming", "Exile"], ans: 0 },
+                { q: "Importation of dangerous drugs is penalized under:", options: ["Sec. 4", "Sec. 8", "Sec. 11", "Sec. 15"], ans: 0 },
+                { q: "Manufacture of dangerous drugs (Sec. 8) penalty includes:", options: ["Life imprisonment + fine", "Fine only", "Probation", "Suspension of license"], ans: 0 },
+                { q: "Cultivation of marijuana plants is penalized under:", options: ["Sec. 9 (cultivation of plants classified as dangerous drugs)", "Sec. 5", "Sec. 12", "Sec. 15"], ans: 0 },
+                { q: "If a person is found possessing 50 grams of marijuana, the penalty is:", options: ["Life imprisonment + fine (large quantity)", "1 year imprisonment", "Fine only", "No penalty"], ans: 0 },
+                { q: "The death penalty under RA 9165 has been:", options: ["Repealed by subsequent laws, but life imprisonment remains", "Still enforced", "Never included", "Only for minors"], ans: 0 }
+            ]},
+            treatment: { title: "Treatment & Rehabilitation", next: "prevention", questions: [
+                { q: "Which section allows a drug dependent charged with an offense to be placed under rehabilitation?", options: ["Sec. 54", "Sec. 11", "Sec. 15", "Sec. 25"], ans: 0 },
+                { q: "A drug dependent who voluntarily submits to treatment before criminal charge is filed:", options: ["May not be criminally prosecuted", "Will still be prosecuted", "Will be deported", "Will be fined only"], ans: 0 },
+                { q: "DOH is mandated to accredit:", options: ["Physicians and rehabilitation centers", "Only hospitals", "Only police", "Lawyers"], ans: 0 },
+                { q: "Community-based rehabilitation is preferred for:", options: ["Mild cases of drug dependence", "All drug users regardless of severity", "Only minors", "Only adults"], ans: 0 },
+                { q: "Mandatory drug testing is required for which group?", options: ["Applicants for driver's license", "All citizens", "Only government employees", "Private employees only"], ans: 0 },
+                { q: "The aftercare program for drug dependents is supervised by:", options: ["DOH and local government", "PDEA", "PNP", "Bureau of Immigration"], ans: 0 },
+                { q: "Who can certify that a person is drug dependent?", options: ["DOH-accredited physician", "Any doctor", "Police officer", "Barangay captain"], ans: 0 },
+                { q: "The minimum period of rehabilitation in a DOH-accredited center is generally:", options: ["Varies; usually at least 6 months", "1 month", "2 years", "Lifetime"], ans: 0 },
+                { q: "Which of the following is NOT a component of the Philippine Anti-Illegal Drugs Strategy?", options: ["Only supply reduction, no demand reduction", "Supply reduction (law enforcement)", "Demand reduction (prevention, treatment)", "Reintegration and aftercare"], ans: 0 },
+                { q: "A minor found using drugs for the first time is subject to:", options: ["Rehabilitation under supervision of DSWD/DOH", "Imprisonment with adults", "Death penalty", "Fine only"], ans: 0 }
+            ]},
+            prevention: { title: "Drug Prevention & Education", next: "phn_role", questions: [
+                { q: "Which department integrates drug abuse prevention into school curricula?", options: ["DepEd and CHED", "DOJ", "DILG", "DOLE"], ans: 0 },
+                { q: "Barangay Anti-Drug Abuse Council (BADAC) is responsible for:", options: ["Community-based prevention and watch", "National policy-making", "Importation control", "Manufacture of drugs"], ans: 0 },
+                { q: "Employers are required to:", options: ["Adopt a drug-free workplace policy", "Provide free drugs to employees", "Ignore drug use", "Encourage drug use"], ans: 0 },
+                { q: "Random drug testing in schools is allowed under RA 9165 but must:", options: ["Follow guidelines with reasonable suspicion or consent", "Be done on all students every day", "Be done without consent", "Only for teachers"], ans: 0 },
+                { q: "The main goal of drug education in schools is:", options: ["Prevent initial drug use and promote healthy choices", "Punish students", "Expel drug users without help", "Sell drugs"], ans: 0 },
+                { q: "Which of the following is a demand reduction strategy?", options: ["Community-based prevention and treatment", "Arresting drug pushers", "Destroying drug labs", "Seizure of drugs"], ans: 0 },
+                { q: "The Dangerous Drugs Board is responsible for:", options: ["Formulating national drug prevention strategies", "Arresting drug suspects", "Manufacturing drug test kits", "Operating rehab centers directly"], ans: 0 },
+                { q: "The 'Drug-Free Workplace' program is under the purview of:", options: ["DOLE and DDB", "DOH only", "PDEA only", "DSWD"], ans: 0 },
+                { q: "Parental involvement in drug prevention includes:", options: ["Family talks, monitoring, and support", "Giving drugs to children", "Ignoring behavior changes", "Encouraging experimentation"], ans: 0 },
+                { q: "Which of the following is a key strategy of the Philippine Anti-Illegal Drugs Strategy?", options: ["Balanced approach: supply reduction + demand reduction", "Only enforcement", "Only rehabilitation", "Only prevention"], ans: 0 }
+            ]},
+            phn_role: { title: "PHN Role in Drug Abuse Prevention", next: "mnemonics", questions: [
+                { q: "The PHN can help prevent drug abuse by:", options: ["Conducting health education on drug dangers", "Distributing drugs", "Arresting drug users", "Ignoring drug problems"], ans: 0 },
+                { q: "When a PHN suspects drug dependence in a client, the appropriate action is:", options: ["Refer to DOH-accredited rehabilitation center/ physician", "Do nothing", "Inform the police immediately without consent", "Prescribe maintenance drugs"], ans: 0 },
+                { q: "Community-based rehabilitation support by the PHN includes:", options: ["Monitoring discharged patients and coordinating with BADAC", "Only administrative work", "Conducting raids", "Legal defense"], ans: 0 },
+                { q: "The PHN should collaborate with which group for barangay drug prevention?", options: ["BADAC, social workers, youth groups", "Only PDEA", "Only PNP", "Private drug syndicates"], ans: 0 },
+                { q: "One of the PHN's ethical responsibilities under RA 9165 is:", options: ["Maintain confidentiality while complying with mandatory reporting", "Report all suspicions to police without assessment", "Keep all drug use secret", "Ignore the law"], ans: 0 },
+                { q: "Which program can the PHN integrate drug abuse prevention into?", options: ["Adolescent health and life skills training", "Only surgical nursing", "Only obstetrics", "Only geriatric care"], ans: 0 },
+                { q: "The PHN should be a role model by:", options: ["Being drug-free and promoting healthy lifestyles", "Using drugs to relate to clients", "Encouraging drug use", "Ignoring drug abuse"], ans: 0 },
+                { q: "Data on drug-related health referrals should be reported to:", options: ["DOH and DDB via FHSIS or special forms", "PDEA only", "Department of Finance", "DPWH"], ans: 0 },
+                { q: "In school settings, the PHN can participate in:", options: ["Drug abuse prevention lectures and peer counseling", "Drug trafficking", "School security only", "Construction of facilities"], ans: 0 },
+                { q: "When a pregnant woman is found to be using drugs, the PHN should:", options: ["Refer to rehabilitation, provide prenatal care, coordinate with social services", "Immediately arrest her", "Ignore it", "Terminate pregnancy"], ans: 0 }
+            ]}
+        };
+
+        // Build final quiz (50 items)
+        let finalQuestions = [];
+        for(let sec of ['overview','prohibited','treatment','prevention','phn_role']) {
+            finalQuestions = finalQuestions.concat(quizzes[sec].questions.slice(0,10));
+        }
+        while(finalQuestions.length < 50) finalQuestions.push(quizzes['overview'].questions[0]);
+        quizzes['final_quiz'] = { title: "Final 50-Item Exam: RA 9165 (Comprehensive Dangerous Drugs Act)", next: null, questions: finalQuestions };
+
+        function unlockFirstSection() { if(!unlockedSections.includes('overview')) { unlockedSections.push('overview'); updateSidebarUI(); } showSection('overview'); }
+        function showSection(id) { if(!unlockedSections.includes(id) && id !== 'home') { alert("Please pass the quiz at the bottom of the previous section to unlock."); return; } document.querySelectorAll('.content-section').forEach(el=>el.classList.add('hidden')); document.getElementById(id)?.classList.remove('hidden'); document.querySelectorAll('.nav-btn').forEach(btn=>{btn.classList.remove('bg-drug-light','text-drug-dark','border-r-4','border-drug-dark'); btn.classList.add('text-slate-600');}); let active=document.getElementById('btn-'+id); if(active){active.classList.remove('text-slate-600');active.classList.add('bg-drug-light','text-drug-dark','border-r-4','border-drug-dark');} if(window.innerWidth<768)document.getElementById('sidebar').classList.add('hidden'); document.querySelector('main').scrollTop=0; }
+        function updateSidebarUI(){['home','overview','prohibited','treatment','prevention','phn_role','mnemonics','final_quiz_sec'].forEach(sec=>{let btn=document.getElementById('btn-'+sec);if(!btn)return;let lock=btn.querySelector('.fa-lock'),icon=btn.querySelector('.nav-icon');if(unlockedSections.includes(sec)||sec==='home'){btn.classList.remove('locked-section');if(lock)lock.classList.add('hidden');if(icon)icon.classList.remove('hidden');}else{btn.classList.add('locked-section');if(lock)lock.classList.remove('hidden');if(icon)icon.classList.add('hidden');}});}
+        let currentQuiz = null;
+        function openQuiz(sectionId) { currentQuiz=sectionId; let qd=quizzes[sectionId]; document.getElementById('quiz-title').innerText=qd.title; let container=document.getElementById('quiz-questions-container'); container.innerHTML=''; qd.questions.forEach((q,idx)=>{let html=`<div class="bg-slate-50 p-4 rounded-xl mb-4"><p class="font-bold mb-3">${idx+1}. ${q.q}</p><div class="space-y-2" data-qidx="${idx}">`; q.options.forEach((opt,oi)=>{html+=`<label class="flex items-center space-x-3 p-2 hover:bg-white cursor-pointer"><input type="radio" name="q${idx}" value="${oi}" class="form-radio text-drug"><span>${opt}</span></label>`;}); html+=`</div><div class="feedback-${idx} text-sm mt-2 hidden"></div></div>`; container.innerHTML+=html;}); document.getElementById('quiz-submit-btn').classList.remove('hidden'); document.getElementById('quiz-result-container').classList.add('hidden'); document.getElementById('quiz-modal').classList.remove('hidden'); }
+        function closeQuiz() { document.getElementById('quiz-modal').classList.add('hidden'); }
+        function submitQuiz() { let qd=quizzes[currentQuiz]; let score=0; for(let i=0;i<qd.questions.length;i++){ let selected=document.querySelector(`input[name="q${i}"]:checked`); let correct=(selected&&parseInt(selected.value)===qd.questions[i].ans); if(correct) score++; let fbDiv=document.querySelector(`.feedback-${i}`); if(fbDiv){ let correctAns=qd.questions[i].options[qd.questions[i].ans]; if(correct){fbDiv.innerHTML='<span class="text-green-700">✔ Correct!</span>';fbDiv.parentElement?.classList.add('quiz-feedback-correct');}else{let selectedText=selected?qd.questions[i].options[parseInt(selected.value)]:"No answer";fbDiv.innerHTML=`<span class="text-red-700">✘ Incorrect. Correct: ${correctAns}</span>`;fbDiv.parentElement?.classList.add('quiz-feedback-wrong');}fbDiv.classList.remove('hidden');}} let percent=(score/qd.questions.length)*100; let btn=document.getElementById('quiz-submit-btn'); let resultDiv=document.getElementById('quiz-result-container'); btn.classList.add('hidden'); resultDiv.classList.remove('hidden'); if(percent>=75){ if(currentQuiz==='final_quiz'){ resultDiv.innerHTML=`<div class="text-amber-500 text-6xl text-center">🏆</div><h3 class="text-2xl font-black text-center">Excellent!</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><p class="text-center text-green-700">You mastered RA 9165 – Comprehensive Dangerous Drugs Act!</p><button onclick="closeQuiz()" class="mt-4 w-full bg-slate-800 text-white py-2 rounded-lg">Close</button>`; return; } if(qd.next && !unlockedSections.includes(qd.next)){ unlockedSections.push(qd.next); if(qd.next==='mnemonics') unlockedSections.push('final_quiz_sec'); updateSidebarUI(); } resultDiv.innerHTML=`<div class="text-green-600 text-5xl text-center">✓</div><h3 class="text-2xl font-black text-center">Passed!</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><button onclick="closeQuiz(); showSection('${qd.next}')" class="mt-4 w-full bg-green-600 text-white py-2 rounded-lg">Unlock Next Section</button>`; } else { resultDiv.innerHTML=`<div class="text-red-500 text-5xl text-center">✗</div><h3 class="text-2xl font-black text-center">Failed (Need 75%)</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><button onclick="openQuiz('${currentQuiz}')" class="mt-4 w-full bg-slate-600 text-white py-2 rounded-lg">Try Again</button>`; } }
+        function toggleRecallMode(){ let active=!document.body.classList.contains('recall-mode'); let toggle=document.getElementById('recall-toggle'),knob=document.getElementById('recall-knob'); if(active){document.body.classList.add('recall-mode');toggle.classList.add('bg-drug-dark');knob.classList.add('translate-x-6');}else{document.body.classList.remove('recall-mode');toggle.classList.remove('bg-drug-dark');knob.classList.remove('translate-x-6');} }
+        function toggleMobileMenu(){ let s=document.getElementById('sidebar'); if(s.classList.contains('hidden')) s.classList.remove('hidden','flex','absolute','h-full','z-50'); else s.classList.add('hidden'); }
+        document.addEventListener('DOMContentLoaded',()=>{ updateSidebarUI(); document.querySelectorAll('.reveal-text').forEach(el=>el.addEventListener('click',function(){if(document.body.classList.contains('recall-mode'))this.classList.toggle('revealed');})); });
+    </script>
+</body>
+</html>
